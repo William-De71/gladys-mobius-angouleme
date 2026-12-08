@@ -1,0 +1,77 @@
+# Möbius Angoulême
+
+## Überblick
+
+Diese Integration bringt das **Möbius-Netz** in Gladys: die Busse von Grand Angoulême, betrieben von der STGA. Sie liefert die **nächsten Abfahrten, in Echtzeit korrigiert, mit ihrer Verspätung**, an den Haltestellen deiner Wahl (drei im Formular, bis zu 10 weitere per Schaltfläche), gefiltert nach Linie und Richtung. Jede Haltestelle wird zu einem Gerät, das du auf einem Dashboard anzeigen und in Szenen nutzen kannst.
+
+Die Daten stammen aus den **offiziellen Open Data von Möbius** (STGA, Grand Angoulême) unter der ODbL 1.0: kein Konto und kein Schlüssel anzulegen. Der **Fahrplan** der Saison (GTFS) wird einmal am Tag erneut abgefragt, nur bei Änderungen heruntergeladen und von der Integration gespeichert. Die **Echtzeit** (GTFS-RT) des ganzen Netzes wird in **einer einzigen Anfrage für alle verfolgten Haltestellen** gelesen, standardmäßig jede Minute (alle 10 Minuten, wenn keine Haltestelle in der nächsten halben Stunde etwas ankündigt, nachts).
+
+Möbius liefert die **geschätzte Zeit seiner Busse für etwa die nächste Stunde**: Diese Abfahrten haben ihre geschätzte Zeit und ihre Verspätung. Die anderen sind der **Fahrplan**, markiert mit „(Fahrplan)“. **Ausfallende Fahrten** und **nicht bediente Haltestellen** (Umleitung, verkürzte Fahrt) werden angezeigt; ein bereits durchgefahrener Bus wird nicht mehr angekündigt, auch wenn er zu früh war. Offensichtlich falsche Prognosen werden verworfen: eine Fahrt, deren folgende Bahnsteige alle denselben Zeitpunkt tragen (eingefrorene Prognose), oder eine Schätzung mehr als 10 Minuten vor dem Fahrplan; dann gilt die letzte echte Verspätung der Fahrt weiter.
+
+Möbius veröffentlicht **keine Verkehrsmeldungen** in seinen Open Data: Die Integration zeigt daher keine an. Die Störungsmeldungen bleiben auf [stga.fr](https://www.stga.fr/). Umleitungen erscheinen dagegen in der Echtzeit: Während der Bauarbeiten im Bereich Franquin (seit Mai 2026) wird Franquin nicht mehr bedient, und Hôtel de Ville sowie Les Halles werden von mehreren Linien in einer Richtung nicht bedient; diese Abfahrten erscheinen als „entfällt“.
+
+Dies ist eine **Cloud**-Integration: Sie kontaktiert nur `data.gouv.fr` (Fahrplan) und `proxy.transport.data.gouv.fr` (Echtzeit). Nichts anderes verlässt dein Netzwerk.
+
+## Voraussetzungen
+
+- Gladys Assistant 5.3.0 oder neuer.
+- Sonst nichts: Die Open Data von Möbius brauchen kein Konto.
+
+## Konfiguration
+
+| Feld                | Was eintragen                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Haltestelle 1, 2, 3 | Der Name der Haltestelle, wie er dort steht („Angoulême Hôtel de Ville“, „Gambetta“), oder die Kennung eines Bahnsteigs („20119“). |
+| Linie               | Nur diese Linie: „A“, „B“, „1“, „N1“, „S1“. Leer: alle Linien der Haltestelle.                                                     |
+| Richtung            | Nur die Ziele mit diesen Wörtern: „Ruelle“, „La Couronne \| Soyaux“. Leer: beide Richtungen.                                       |
+| Lesen der Echtzeit  | Alle 30 Sekunden, jede Minute, alle 2 Minuten oder alle 5 Minuten.                                                                 |
+| Sprache der Texte   | Namen der Geräte, Zusammenfassungen und Ausgaben der Szenen. Haltestellennamen und Ziele bleiben auf Französisch.                  |
+
+Eine Haltestelle fasst die Bahnsteige eines Namens an einem Ort zusammen: „Angoulême Gare SNCF“ liefert die Busse beider Richtungen. Derselbe Name an zwei Orten ergibt zwei Haltestellen: Ihre Linien unterscheiden sie. Die Schaltfläche **Haltestelle suchen** liefert die Haltestellen mit einigen Wörtern, mit den Kennungen ihrer Bahnsteige und ihren Linien („Angoulême Gare SNCF [20119, 20120, 23513, 23528] → A, 2, 4, 5, 6, 8, 10, NAU, 51, 60, 65, 70, S1, S2“). Einige Wörter reichen, wenn nur eine Haltestelle sie enthält. **Verbindung testen** fragt den Fahrplan erneut ab und liest jede Haltestelle sofort.
+
+Eine Linie wird wie auf dem Bus geschrieben: die BHNS „A“ und „B“ („BHNS A“ geht auch), „1“ bis „10“, die Shuttles „NAU“, „N1“ und „N2“, „20“ bis „32“, „ME1“, „MP1“, die Schullinien „50“ bis „82“ und die Studibus „S1“ und „S2“. Die Routenkennungen von Möbius sind andere Zahlen („174“ ist die Linie A): Gib immer den Namen ein. Der **Rufbus** (die Linien TAD01 bis TAD11, auf Bestellung) wird nie als Abfahrt angekündigt, und seine Linien werden nicht angeboten.
+
+Mehr Haltestellen als die drei des Formulars (Zuhause, Arbeit, Schule…): **Haltestelle hinzufügen** nimmt dieselben drei Felder — Haltestelle, Linie, Richtung — und verfolgt bis zu 10 weitere Haltestellen. **Haltestellen auflisten** zeigt alle verfolgten Haltestellen nummeriert; **Haltestelle entfernen** nimmt diese Nummer (oder den Namen). Die hinzugefügten Haltestellen werden in der Konfiguration von Gladys gespeichert, also auch in seinen Sicherungen.
+
+## Verwendung
+
+### Geräte
+
+Lege im Tab **Entdecken** die gewünschten Geräte an: **Möbius \<Haltestelle\>**, mit der nächsten Abfahrt als Text („A → Ruelle Cité Scolaire · 3 Min. (+1 Min. Verspätung)“), der Wartezeit der nächsten und der folgenden Abfahrt (Minuten) und der Verspätung der nächsten (Minuten, nur veröffentlicht, wenn sie in Echtzeit verfolgt wird).
+
+Nachts, ohne Abfahrt in den nächsten drei Stunden, liefert das Gerät die erste Abfahrt des Morgens.
+
+### Dashboard-Widget
+
+![Das Widget der Möbius-Abfahrten (generierte Illustration, kein Screenshot)](https://raw.githubusercontent.com/William-De71/gladys-mobius-angouleme/main/docs/assets/widgets.de.png)
+
+**Abfahrten in Angoulême**: die nächsten Abfahrten einer Haltestelle, kompakt. Eine Zeile pro Linie und Ziel, mit den nächsten zwei Abfahrten, jede mit ihrer Einheit („2 Min. · 17 Min.“; die Uhrzeit ab einer Stunde Wartezeit: „23:55 · 00:05“). Eine Abfahrt eines anderen Tages nennt ihren Tag („morgen 05:40“) und wird dann allein angezeigt. Innerhalb der Stunde ausfallende Fahrten und nicht bediente Haltestellen werden angezeigt („7 Min. · entfällt 18:58 · 22 Min.“) und färben die Zeile orange, wie eine Verspätung ab 5 Minuten. Ist eine Zeile zu lang, fällt zuerst die übernächste Abfahrt weg, dann die Ausfälle: Die nächste Abfahrt bleibt immer. Die Einstellung **Angezeigte Fahrten** legt die Zahl der Zeilen fest. Wähle eine verfolgte Haltestelle oder gib in den Widget-Einstellungen eine beliebige Haltestelle (und eine Linie) ein. Mit **Mehrere Haltestellen** zeigt ein Widget mehrere Haltestellen-Geräte: Die einer Haltestelle werden unter ihrem Namen zusammengefasst; bei verschiedenen Haltestellen beginnt jede mit einer Zeile mit ihrem Namen.
+
+### Szenen
+
+Auslöser, einmal pro Änderung (die erste Lesung dient nur als Ausgangswert):
+
+- **Möbius: Abfahrt bald**: Eine Abfahrt einer verfolgten Haltestelle fährt in 2, 3, 5, 10, 15 oder 20 Minuten ab, gerechnet nach ihrer Echtzeit-Schätzung.
+- **Möbius: Abfahrt entfällt**: Eine Fahrt der nächsten Stunde an einer verfolgten Haltestelle entfällt oder bedient die Haltestelle nicht (Umleitung).
+
+Jeder liefert einen fertigen Satz, `{{triggerEvent.data.summary}}`, und seine Werte (Linie, Ziel, Uhrzeit, Verspätung…). Die Aktion **Möbius: nächste Abfahrten** liefert dieselbe Art von Werten, für eine Nachricht oder eine Bedingung.
+
+Beispiele:
+
+- Wenn die A Richtung La Couronne in 10 Minuten an Angoulême Gare SNCF abfährt → die Flurlampe grün schalten.
+- Wenn eine Abfahrt deiner Haltestelle entfällt (etwa wegen einer Umleitung) → die Zusammenfassung vor dem Losgehen aufs Handy schicken.
+- Jeden Werktag um 7:30 → die nächsten Abfahrten deiner Haltestelle lesen und vom Küchenlautsprecher ansagen lassen.
+
+### Transport
+
+Nur Cloud: Die Daten kommen aus dem Internet. Der Fahrplan einmal am Tag, die Echtzeit des ganzen Netzes in einer Anfrage.
+
+## Fehlerbehebung
+
+- **„Unbekannt oder mehrdeutig“**: Nutze **Haltestelle suchen** und kopiere den genauen Namen oder eine Bahnsteigkennung; für eine Linie ihren Namen wie auf dem Bus („A“, „1“, „N1“, „S1“).
+- **„(Fahrplan)“ nach einer Abfahrt**: Die Fahrt wird noch nicht in Echtzeit verfolgt (Möbius sendet etwa die nächste Stunde); die Uhrzeit ist die des Fahrplans, der laufende Umleitungen nicht kennt.
+- **Eine Abfahrt „entfällt“ an einer Haltestelle im Zentrum**: Der Bus wird umgeleitet und bedient diesen Bahnsteig nicht (Bauarbeiten im Bereich Franquin, Weihnachtsmarkt…); Einzelheiten auf stga.fr.
+- **Keine Abfahrt in der eingegebenen Richtung**: Die Ziele sind die letzten Haltestellen der Fahrten („Ruelle Cité Scolaire“, „La Couronne Gallands“, „Soyaux L.P. Grégoire“, „Fléac Gymnase“); leere die Richtung, um alle zu sehen.
+- **Keine Verkehrsmeldungen**: Möbius veröffentlicht keine in seinen Open Data; siehe stga.fr.
+- **„Die Open Data von Möbius antworten nicht“**: Die Integration versucht es bei jeder Lesung erneut; bis dahin kommen die Abfahrten aus dem gespeicherten Fahrplan.
+- **Ein Problem melden**: Drücke **Diagnose** und kopiere die Zeilen, die mit „Möbius diagnostic“ beginnen, aus dem Tab Protokolle in ein GitHub-Issue oder eine Antwort im Forum, mit den Versionen von Gladys und der Integration.

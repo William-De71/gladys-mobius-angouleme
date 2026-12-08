@@ -1,0 +1,73 @@
+route_id,service_id,trip_id,trip_headsign,direction_id,block_id,shape_id,wheelchair_accessible,bikes_allowed
+174,3,522786,Ruelle Cité Scolaire,0,,28487,0,0
+174,3,522847,Ruelle Cité Scolaire,0,,30948,0,0
+174,3,522848,Ruelle Cité Scolaire,0,,30948,0,0
+174,3,522849,Ruelle Cité Scolaire,0,,30948,0,0
+174,3,522851,Ruelle Cité Scolaire,0,,30948,0,0
+174,3,522850,Ruelle Cité Scolaire,0,,30950,0,0
+174,3,522790,La Couronne Gallands,1,,30953,0,0
+174,3,522896,La Couronne Gallands,1,,30952,0,0
+174,3,522897,La Couronne Gallands,1,,30952,0,0
+174,3,522898,La Couronne Gallands,1,,30952,0,0
+174,3,522899,La Couronne Gallands,1,,28491,0,0
+174,3,522900,La Couronne Gallands,1,,30952,0,0
+175,3,523151,Soyaux L.P. Grégoire,0,,30955,0,0
+175,3,523195,Soyaux L.P. Grégoire,0,,30955,0,0
+175,3,523196,Soyaux L.P. Grégoire,0,,28466,0,0
+175,3,523197,Soyaux L.P. Grégoire,0,,30955,0,0
+175,3,523198,Soyaux L.P. Grégoire,0,,30955,0,0
+175,3,523199,Soyaux L.P. Grégoire,0,,28466,0,0
+175,3,523262,St Michel Voie Ferrée,1,,30958,0,0
+175,3,523263,St Michel Voie Ferrée,1,,30958,0,0
+175,3,523264,St Michel Voie Ferrée,1,,30958,0,0
+175,3,523265,St Michel Voie Ferrée,1,,30958,0,0
+176,3,520423,Soyaux Mendès-France,0,,30961,0,0
+176,3,520424,Soyaux Mendès-France,0,,30961,0,0
+176,3,520425,Soyaux Mendès-France,0,,30961,0,0
+176,3,520363,St Yrieix Euratlantic 2,1,,30971,0,0
+176,3,520400,Fléac Gymnase,1,,30966,0,0
+176,3,520375,Fléac Gymnase,1,,28497,0,0
+176,3,520401,Fléac Gymnase,1,,30966,0,0
+178,3,520637,Angoulême Gare SNCF,0,,28513,1,0
+178,3,520623,La Couronne Gallands,0,,30973,1,0
+178,3,520611,Ruelle Cité Scolaire,1,,30979,1,0
+178,3,520612,Ruelle Cité Scolaire,1,,28504,1,0
+178,3,520596,Ruelle Cité Scolaire,1,,28507,1,0
+179,3,520670,Magnac Mairie,0,,30987,1,0
+179,3,520671,Magnac Mairie,0,,30987,1,0
+179,3,520699,St Yrieix Plan d'Eau,1,,30990,1,0
+179,3,520700,St Yrieix Plan d'Eau,1,,30990,1,0
+179,3,520701,St Yrieix Plan d'Eau,1,,30990,1,0
+179,3,520711,St Yrieix Plan d'Eau,1,,30991,1,0
+180,3,521152,Isle d'Esp. CCI Campus Nord,0,,28470,1,0
+180,3,521204,Isle d'Esp. CCI Campus Nord,0,,30993,1,0
+180,5,521201,Angoulême Gare SNCF,0,,30994,1,0
+180,3,521205,Isle d'Esp. CCI Campus Nord,0,,28470,1,0
+180,3,521206,Isle d'Esp. CCI Campus Nord,0,,30993,1,0
+180,3,521207,Isle d'Esp. CCI Campus Nord,0,,30993,1,0
+180,3,521271,Angoulême Arche,1,,30996,1,0
+180,3,521272,Angoulême Arche,1,,28474,1,0
+180,3,521273,Angoulême Arche,1,,30996,1,0
+181,3,521492,Isle d'Esp. Bel Air Z.A.,0,,28476,0,0
+181,3,521514,Isle d'Esp. Bel Air Z.A.,0,,30998,0,0
+181,3,521515,Isle d'Esp. Bel Air Z.A.,0,,28476,0,0
+181,3,521524,Fléac Gymnase,1,,28482,0,0
+181,3,521508,Fléac Gymnase,1,,31002,0,0
+181,3,521528,Fléac Gymnase,1,,31002,0,0
+182,3,521571,Champniers Pont Cassé,0,,28517,0,0
+182,3,521572,Champniers Pont Cassé,0,,28519,0,0
+182,3,521595,Angoulême Frégeneuil,1,,31008,0,0
+182,3,521596,Angoulême Frégeneuil,1,,31011,0,0
+184,3,521663,Gond Pontouvre le Treuil,0,,31014,0,0
+184,3,521696,Nersac les Epinettes,1,,31017,0,0
+184,3,521697,Nersac les Epinettes,1,,31017,0,0
+200,3,523544,Angoulême Gare SNCF,0,,31061,0,0
+200,3,523545,Angoulême Gare SNCF,0,,31063,0,0
+200,3,523523,Puymoyen Genainville,1,,31066,0,0
+200,3,523571,Puymoyen Genainville,1,,31066,0,0
+186,3,525065,Brie les Frauds Terminus,0,,31027,0,0
+186,3,522567,Mornac AFPA,0,,31023,0,0
+231,3,523718,,0,,31114,0,0
+231,3,523719,,0,,31114,0,0
+231,3,523720,,0,,31114,0,0
+1005,1000,1001623,,0,,,0,0

@@ -1,0 +1,21 @@
+Gladys Möbius Angoulême integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The timetable (GTFS) and the real-time trip updates (GTFS-RT) come from the
+open data of Möbius, the bus network of Grand Angoulême run by the STGA,
+published on
+https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-reseau-mobius
+(the timetable through its stable link on data.gouv.fr, the trip updates
+through the proxy of transport.data.gouv.fr) under the Open Database License
+(ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/. Source: Möbius,
+STGA, Grand Angoulême. The widgets show the source (Möbius) and the time of
+each reading. The files under test/fixtures are extracts of these data
+(a derived database), kept under the ODbL 1.0.
+
+The logo on cover.jpg and docs/assets/cover.svg is the logo of Möbius; the
+marks belong to the STGA and Grand Angoulême.
+
+This community integration is not affiliated with, endorsed or sponsored by
+the STGA or Grand Angoulême.

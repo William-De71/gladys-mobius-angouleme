@@ -1,0 +1,4 @@
+service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date,service_name
+3,1,1,1,1,1,0,0,20260901,20270702,"2026-09-01 -> 2027-07-02 (33 lun, 36 mar, 35 mer, 35 jeu, 36 ven)"
+5,1,1,0,1,1,0,0,20260901,20270702,"2026-09-01 -> 2027-07-02 (33 lun, 36 mar, 35 jeu, 36 ven)"
+1000,1,1,1,1,1,0,0,20260901,20270702,semaine

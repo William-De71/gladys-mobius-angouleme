@@ -1,0 +1,68 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_color,route_text_color,route_sort_order
+174,1,A,BHNS A,,3,0B8945,FFFFFF,10
+175,1,B,BHNS B,,3,D8232A,FFFFFF,20
+176,1,1,Ligne 1,,3,DA0F71,FFFFFF,30
+178,1,2,Ligne 2,,3,CEB431,000000,40
+179,1,3,Ligne 3,,3,009CBB,FFFFFF,50
+180,1,4,Ligne 4,,3,E7792B,000000,60
+181,1,5,Ligne 5,,3,17428E,FFFFFF,70
+182,1,6,Ligne 6,,3,F5BA54,000000,80
+184,1,7,Ligne 7,,3,E67CA7,000000,90
+200,1,8,Ligne 8,,3,B97018,FFFFFF,100
+185,1,9,Ligne 9,,3,6B2373,FFFFFF,110
+186,1,10,Ligne 10,,3,73BA56,000000,120
+233,1,NAU,Ligne NAU,,3,7895CD,FFFFFF,126
+231,1,N1,Navette 1,,3,BE318A,FFFFFF,127
+232,1,N2,Navette 2,,3,F59B00,000000,128
+187,1,20,Ligne 20,,3,79BB43,000000,130
+189,1,21,Ligne 21,,3,FF5565,FFFFFF,140
+190,1,22,Ligne 22,,3,80CBD8,000000,150
+241,1,23,Ligne 23,,3,86C383,000000,160
+242,1,24,Ligne 24,,3,FCC146,000000,161
+69,1,26,Ligne 26,,3,4D76BA,FFFFFF,163
+34,1,31,Ligne 31,,3,51BAAB,FFFFFF,168
+193,1,32,Ligne 32,,3,E6007E,FFFFFF,169
+105,1,ME1,Ligne ME1,,3,C1539A,FFFFFF,172
+110,1,MP1,Ligne MP1,,3,CDD62B,000000,174
+196,1,50,Ligne 50,,700,005040,FFFFFF,180
+197,1,51,Ligne 51,,700,0D6D93,FFFFFF,190
+198,1,52,Ligne 52,,700,F2E741,000000,200
+199,1,53,Ligne 53,,700,006EAF,FFFFFF,210
+183,1,54,Ligne 54,,700,00A98A,FFFFFF,220
+194,1,55,Ligne 55,,700,E93572,FFFFFF,230
+201,1,55A,Ligne 55A,,700,F6A644,000000,240
+208,1,56,Ligne 56,,700,A57D33,FFFFFF,250
+209,1,57,Ligne 57,,700,EEA339,000000,260
+210,1,58,Ligne 58,,700,8DC1C6,FFFFFF,270
+211,1,59,Ligne 59,,700,358E37,FFFFFF,280
+212,1,60,Ligne 60,,700,8DD0DB,000000,290
+213,1,61,Ligne 61,,700,1A4696,FFFFFF,300
+214,1,62,Ligne 62,,700,8E4430,FFFFFF,310
+215,1,63,Ligne 63,,700,E06F30,000000,320
+216,1,64,Ligne 64,,700,00ADDF,FFFFFF,330
+217,1,65,Ligne 65,,700,007E67,FFFFFF,340
+218,1,66,Ligne 66,,700,006188,FFFFFF,350
+219,1,67,Ligne 67,,700,949FC8,FFFFFF,360
+220,1,68,Ligne 68,,700,D41663,FFFFFF,370
+221,1,69,Ligne 69,,700,8E035A,FFFFFF,380
+222,1,70,Ligne 70,,700,F2853A,000000,390
+223,1,71,Ligne 71,,700,00BEB9,FFFFFF,400
+224,1,72,Ligne 72,,700,45A04B,FFFFFF,410
+225,1,74,Ligne 74,,700,93C1DF,000000,420
+226,1,75,Ligne 75,,700,E65F9B,FFFFFF,430
+228,1,81,Ligne 81,,3,FFCB31,000000,440
+229,1,82,Ligne 82,,3,B000B0,FFFFFF,450
+234,1,S1,Studibus 1,,700,F39500,000000,490
+235,1,S2,Studibus 2,,700,FFF263,000000,500
+1001,1,TAD01,Fléac / St-Yrieix / Asnières-sur-Nouère,Correspondance ligne 5 – arrêt Fléac Rue Nouvelle,3,CD132E,FFFFFF,1001
+1002,1,TAD02,Vindelle / Marsac,Correspondance lignes 3 et 9 – arrêt St-Yrieix Nautilis,3,CD132E,FFFFFF,1002
+1003,1,TAD03,Champniers / Gond-Pontouvre / Balzac,Correspondance ligne 7 – arrêt Gond-Pontouvre Le Treuil,3,CD132E,FFFFFF,1003
+1004,1,TAD04,Champniers / Brie,Correspondance ligne 6 – arrêt Champniers Auvent Ouest,3,CD132E,FFFFFF,1004
+1005,1,TAD05,Champniers / Mornac,Correspondance ligne A – arrêt Ruelle Les Ormeaux,3,CD132E,FFFFFF,1005
+1006,1,TAD06,Magnac-sur-Touvre / 	Touvre,Correspondance ligne 3 – arrêt Magnac Mairie / ligne A – arrêt Ruelle Les Ormeaux / ligne B - arrêt Soyaux Carrefour,3,CD132E,FFFFFF,1006
+1007,1,TAD07,Soyaux / Garat / Dirac / Vouzan / Sers / Bouëx,Correspondance lignes B et 1 – arrêt Soyaux La Mothe / ligne B – arrêt Soyaux Carrefour,3,CD132E,FFFFFF,1007
+1008,1,TAD08,Nersac / Roullet-Saint-Estèphe / Claix / La Couronne / Mouthiers-sur-Boëme / Plassac-Rouffiac / Voulgézac,Correspondance ligne A – arrêt La Couronne Gare,3,CD132E,FFFFFF,1008
+1009,1,TAD09,La Couronne / Vœuil-et-Giget,Correspondance ligne 4 – arrêt Angoulême Plein Sud,3,CD132E,FFFFFF,1009
+1010,1,TAD10,Sireuil / Nersac / Trois-Palis / Roullet-Saint-Estèphe,Correspondance ligne 7 – arrêt Nersac Mairie,3,CD132E,FFFFFF,1010
+1011,1,TAD11,Saint-Saturnin / Linars / Trois-Palis,Correspondance ligne 1 – arrêt Linars 4 Routes,3,CD132E,FFFFFF,1011
+1104,1,TAD04,Jauldes,Correspondance ligne 10 – arrêt Brie Mairie,3,CD132E,FFFFFF,1104
